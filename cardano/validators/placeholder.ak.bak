@@ -1,0 +1,49 @@
+validator placeholder {
+
+  // Solo existe para que el proyecto compile sin errores.
+
+  fn mint(_redeemer: Data, _policy_id: PolicyId, _self: Transaction) -> Bool {
+    True
+  }
+
+  fn spend(
+    _datum: Option<Data>,
+    _redeemer: Data,
+    _utxo: OutputReference,
+    _self: Transaction,
+  ) -> Bool {
+    True
+  }
+
+  fn withdraw(
+    _redeemer: Data,
+    _account: Credential,
+    _self: Transaction,
+  ) -> Bool {
+    True
+  }
+
+  fn publish(
+    _redeemer: Data,
+    _certificate: Certificate,
+    _self: Transaction,
+  ) -> Bool {
+    True
+  }
+
+  fn vote(
+    _redeemer: Data,
+    _voter: Voter,
+    _self: Transaction,
+  ) -> Bool {
+    True
+  }
+
+  fn propose(
+    _redeemer: Data,
+    _proposal: ProposalProcedure,
+    _self: Transaction,
+  ) -> Bool {
+    True
+  }
+}

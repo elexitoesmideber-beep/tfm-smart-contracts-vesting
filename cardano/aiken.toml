@@ -1,0 +1,14 @@
+name = "vladimir/vesting_cardano"
+version = "0.0.0"
+license = "MIT"
+
+[[dependencies]]
+name = "aiken-lang/stdlib"
+version = "main"
+source = "github"
+
+[[targets]]
+id   = "vesting_spend"
+path = "validators/vesting.ak"
+type = "validator"
+kind = "spend"

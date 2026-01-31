@@ -1,0 +1,41 @@
+use aiken/test
+use aiken/time
+use aiken/transaction
+use vladimir/vesting_cardano/validators/vesting
+
+// -------------------------------------------------------
+// Tests para el contrato de Vesting en Aiken
+// -------------------------------------------------------
+
+test "Beneficiario puede retirar después del tiempo de desbloqueo" {
+  // Configurar datos simulados
+  let datum = {
+    beneficiary: "abcd1234" // hash público simulado
+    unlock_time: 100
+  }
+
+  // Crear transacción simulada con tiempo válido (>= unlock_time)
+  let tx = {
+    valid_range: { lower: time::Inclusive(150), upper: time::Inclusive(9999) }
+    extra_signatories: ["abcd1234"]
+  }
+
+  // Ejecutar el validador
+  expect vesting.vesting(datum, {}, tx) == True
+}
+
+test "Beneficiario intenta retirar antes del tiempo de desbloqueo" {
+  let datum = {
+    beneficiary: "abcd1234"
+    unlock_time: 100
+  }
+
+  // Crear transacción con tiempo inválido (< unlock_time)
+  let tx = {
+    valid_range: { lower: time::Inclusive(50), upper: time::Inclusive(9999) }
+    extra_signatories: ["abcd1234"]
+  }
+
+  // Ejecutar el validador
+  expect vesting.vesting(datum, {}, tx) == False
+}
